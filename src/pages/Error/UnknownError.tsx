@@ -8,7 +8,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
+import { Typography } from "antd";
 import type { ReactNode } from "react";
 import { type FC, useCallback } from "react";
 import { useNavigate } from "react-router";
@@ -35,10 +35,6 @@ const rootSx: SxProps<Theme> = {
 	"& .MuiTypography-root": {
 		color: (theme) => theme.palette.text.primary,
 	},
-};
-
-const apologySx: SxProps<Theme> = {
-	color: (theme) => theme.palette.text.secondary,
 };
 
 const HOME = "Home";
@@ -74,18 +70,18 @@ const UnknownError: FC = () => {
 						color="warning"
 						style={{ fontSize: 80, marginBottom: 16 }}
 					/>
-					<Typography variant="h2" component="h1" fontWeight={"bold"}>
+					<Typography.Title level={1}>
 						{ERROR_MSG}
-					</Typography>
+					</Typography.Title>
 				</Stack>
 
-				<Typography variant="h5" sx={apologySx}>
+				<Typography.Title level={4} color={"secondary"}>
 					{APOLOGY_MSG}
-				</Typography>
+				</Typography.Title>
 
-				<Typography component={"blockquote"} variant="h5">
+				<Typography.Title level={4} component={"blockquote"} >
 					{PRAY_MSG}
-				</Typography>
+				</Typography.Title>
 
 				<Box sx={actionSx}>
 					<Button

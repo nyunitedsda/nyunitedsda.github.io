@@ -14,7 +14,7 @@ export const organizationContent =
 export const details = [
 	{
 		title: "DENOMINATION",
-		content: " Seventh-day Adventist",
+		content: "Sabbath Keeping Adventist",
 	},
 	{
 		title: "LANGUAGE",

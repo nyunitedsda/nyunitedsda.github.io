@@ -53,6 +53,7 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props) => {
 			{description ? (
 				<Flex style={descriptionSx}>
 					<InfoCircleOutlined
+						title={description}
 						style={{ color: token.colorPrimary, fontSize: "24px" }}
 					/>
 

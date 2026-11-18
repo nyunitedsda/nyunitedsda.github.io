@@ -1,8 +1,8 @@
 import ConfirmationDialog from "@components/ConfirmationDialog";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Typography } from "antd";
 import { useState } from "react";
 import { action } from "storybook/actions";
 
@@ -195,7 +195,7 @@ export const LongContent: Story = {
 	args: {
 		title: "Terms and Conditions",
 		content: (
-			<Typography variant="body2">
+			<Typography.Paragraph>
 				By proceeding, you agree to our terms and conditions. This includes but
 				is not limited to:
 				<br />
@@ -207,7 +207,7 @@ export const LongContent: Story = {
 				<br />
 				Please read our full terms of service for complete details. Do you
 				accept these terms?
-			</Typography>
+			</Typography.Paragraph>
 		),
 		cancelLabel: "Decline",
 		confirmLabel: "Accept",
@@ -244,21 +244,21 @@ export const WithReactContent: Story = {
 		title: "Account Deletion Warning",
 		content: (
 			<Box>
-				<Typography variant="body1" color="error" gutterBottom>
+				<Typography.Text color="error" >
 					⚠️ This is a permanent action!
-				</Typography>
-				<Typography variant="body2" gutterBottom>
+				</Typography.Text>
+				<Typography.Text >
 					Deleting your account will:
-				</Typography>
+				</Typography.Text>
 				<Box component="ul" sx={{ margin: 0, paddingLeft: 2 }}>
 					<li>Remove all your personal data</li>
 					<li>Cancel any active subscriptions</li>
 					<li>Delete all your content and files</li>
 					<li>Revoke access to all services</li>
 				</Box>
-				<Typography variant="body2" sx={{ mt: 2, fontWeight: "bold" }}>
+				<Typography.Text style={{ marginTop: 2, fontWeight: "bold" }}>
 					Type "DELETE" to confirm this action.
-				</Typography>
+				</Typography.Text>
 			</Box>
 		),
 		cancelLabel: "Keep Account",

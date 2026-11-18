@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type { SxProps, Theme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
+import { Typography } from "antd";
 import type { FC } from "react";
 
 const contentSx: SxProps<Theme> = {
@@ -14,12 +14,12 @@ const contentSx: SxProps<Theme> = {
 
 const FooterSegmentSkeleton: FC = () => (
 	<>
-		<Typography variant="h6" fontWeight="bold" mb={2} fontFamily="inter">
+		<Typography.Title level={5} style={{ fontWeight: "bold", marginBottom: 16, fontFamily: "inter" }}>
 			<Skeleton width={120} height={28} />
-		</Typography>
-		<Typography variant="body2" mb={2}>
+		</Typography.Title>
+		<Typography.Text style={{ marginBottom: 16 }}>
 			<Skeleton width={180} height={20} />
-		</Typography>
+		</Typography.Text>
 		<Box sx={contentSx}>
 			<Skeleton width="80%" height={18} />
 			<Skeleton width="60%" height={18} />

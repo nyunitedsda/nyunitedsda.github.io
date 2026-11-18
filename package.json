@@ -76,7 +76,6 @@
     "react-fast-marquee": "^1.6.5",
     "react-router": "^7.6.0",
     "react-router-dom": "^7.8.0",
-    "react-scroll-to-top": "^3.1.0",
     "terser": "^5.43.1",
     "usehooks-ts": "^3.1.1",
     "yaml": "^2.8.0",

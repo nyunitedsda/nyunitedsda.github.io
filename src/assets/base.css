@@ -98,3 +98,20 @@ body {
 	margin-bottom: '0px';
 }
 
+/* Carousel */
+.ant-carousel .slick-dots li button {
+	opacity: 0.5;
+	background: #788c9e;
+}
+
+.slick-dots li.slick-active::after {
+	background-color: #2192e1 !important ;
+}
+
+.ant-carousel .slick-arrow {
+ color: #2192e1 !important
+}
+
+.livestream-player-wrap .sermon-countdown {
+	background: red !important;
+}

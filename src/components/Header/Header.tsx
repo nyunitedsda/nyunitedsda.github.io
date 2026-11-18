@@ -12,7 +12,7 @@ import {
 import { useLocation, useNavigate } from "react-router";
 import { smallLogo } from "@/assets";
 import {
-	// LoginButton,
+	LoginButton,
 	ThemeButton,
 } from "../Buttons";
 
@@ -136,7 +136,7 @@ const Header: FC = () => {
 					{!isMobile && (
 						<>
 							<ThemeButton />
-							{/* <LoginButton expanded={false} /> */}
+							<LoginButton expanded={false} />
 						</>
 					)}
 				</Flex>
@@ -169,7 +169,7 @@ const Header: FC = () => {
 					}}
 				>
 					<ThemeButton expanded />
-					{/* <LoginButton expanded /> */}
+					<LoginButton expanded />
 				</Flex>
 			</Drawer>
 		</>

@@ -40,7 +40,7 @@ const MinistryCard: FC<MinistryCardProps> = (props) => {
 				) : undefined,
 			]}
 		>
-			<Typography.Paragraph ellipsis={{ rows: 3 }}>
+			<Typography.Paragraph ellipsis={{ rows: 3, tooltip: content }} >
 				{content}
 			</Typography.Paragraph>
 		</Card>

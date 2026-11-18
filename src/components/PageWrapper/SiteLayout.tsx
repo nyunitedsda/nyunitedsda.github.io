@@ -1,9 +1,8 @@
 import Header from "@components/Header";
 import { Notifications } from "@components/Notifications";
-import { Layout, theme } from "antd";
+import { FloatButton, Layout, theme } from "antd";
 import { type CSSProperties, type FC, useContext } from "react";
 import { Outlet } from "react-router";
-import ScrollToTop from "react-scroll-to-top";
 import Footer from "@/components/Footer";
 import { NotificationContext } from "@/contexts";
 
@@ -23,8 +22,6 @@ const contentStyle: CSSProperties = {
 	padding: "24px 16px",
 };
 
-// TODO: Update the  alert title text color dynamically to the severity type
-
 const SiteLayout: FC = () => {
 	const { token } = theme.useToken();
 	const { notifications } = useContext(NotificationContext);
@@ -37,10 +34,19 @@ const SiteLayout: FC = () => {
 
 			<Layout.Content style={{ ...contentStyle, maxWidth: token.screenXL }}>
 				<Outlet />
+				<FloatButton.BackTop
+					style={{ insetInlineEnd: 24, zIndex: 10000, position: "absolute" }}
+					shape={"square"}
+					visibilityHeight={40}
+				/>
 			</Layout.Content>
 
 			<Footer />
-			<ScrollToTop smooth top={30} color={token.colorPrimary} />
+			<FloatButton.BackTop
+				style={{ insetInlineEnd: 24 }}
+				shape={"square"}
+				visibilityHeight={40}
+			/>
 		</Layout>
 	);
 };

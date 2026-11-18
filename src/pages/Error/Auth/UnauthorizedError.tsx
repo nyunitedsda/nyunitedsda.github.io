@@ -6,7 +6,7 @@ import Box from "@mui/material/Box";
 import Button, { type ButtonProps } from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
+import { Typography } from "antd";
 import { type CSSProperties, type FC, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { AppProvider } from "@/components";
@@ -40,9 +40,6 @@ const rootSx: SxProps<Theme> = {
 	},
 };
 
-const apologySx: SxProps<Theme> = {
-	color: "text.secondary",
-};
 
 const { ERROR_MSG, APOLOGY_MSG, DESCRIPTION_MSG, BUTTONS } = PERMISSION_ERROR;
 
@@ -69,19 +66,19 @@ const UnauthorizedError: FC = () => {
 			<Stack spacing={3} sx={rootSx} className="fade-in">
 				<Stack alignItems={"center"} spacing={2}>
 					<LockOutlined style={errorIconSx} />
-					<Typography variant="h2" component="h1" fontWeight={"bold"}>
+					<Typography.Title level={1} >
 						{ERROR_MSG}
-					</Typography>
+					</Typography.Title>
 				</Stack>
 
 				<Stack spacing={2} alignItems="center">
-					<Typography variant="h5" sx={apologySx}>
+					<Typography.Title level={4} color={"secondary"}>
 						{APOLOGY_MSG}
-					</Typography>
+					</Typography.Title>
 
-					<Typography variant="body1" color="text.secondary" maxWidth={600}>
+					<Typography.Text style={{ color: "secondary", maxWidth: 600 }}>
 						{DESCRIPTION_MSG}
-					</Typography>
+					</Typography.Text>
 				</Stack>
 
 				<Box sx={actionSx}>

@@ -24,6 +24,12 @@ const Home: FC = () => {
 							src={i.src}
 							alt={i.alt ?? `${i.src}-image`}
 							style={{ borderRadius: "80px" }}
+							styles={{
+								image: {
+									borderRadius: 8,
+									boxShadow: token.boxShadowTertiary,
+								},
+							}}
 						/>
 					))}
 				</Carousel>

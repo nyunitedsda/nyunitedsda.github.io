@@ -5,7 +5,7 @@ import { PasswordEditor } from "@forms/collection";
 import { useAuthentication } from "@hooks/auth";
 import { Button, capitalize } from "@mui/material";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { Typography } from "antd";
 import dayjs from "dayjs";
 import { type FC, useCallback, useMemo, useState } from "react";
 import type { UserDT } from "@/api";
@@ -29,9 +29,9 @@ const SettingManagement: FC = () => {
 				action: user?.is_system
 					? undefined
 					: {
-							label: "Edit Account",
-							onClick: () => console.log("Edit Account"),
-						},
+						label: "Edit Account",
+						onClick: () => console.log("Edit Account"),
+					},
 				content: (
 					<>
 						{user &&
@@ -44,17 +44,17 @@ const SettingManagement: FC = () => {
 								"last_login",
 							].map((field) =>
 								user[field as keyof UserDT] ? (
-									<Typography key={field} variant="body1">
+									<Typography.Text key={field}>
 										<strong>{capitalize(field.replace(/_/g, " "))}:</strong>{" "}
 										{field === "last_login" && user[field as keyof UserDT]
 											? dayjs(user[field as keyof UserDT] as string).format(
-													"MMMM D, YYYY",
-												)
+												"MMMM D, YYYY",
+											)
 											: typeof user[field as keyof UserDT] === "object" &&
-													user[field as keyof UserDT] instanceof Date
+												user[field as keyof UserDT] instanceof Date
 												? (user[field as keyof UserDT] as Date).toISOString()
 												: String(user[field as keyof UserDT] ?? "N/A")}
-									</Typography>
+									</Typography.Text>
 								) : undefined,
 							)}
 					</>
@@ -67,18 +67,18 @@ const SettingManagement: FC = () => {
 				action: user?.is_system
 					? undefined
 					: {
-							label: "Change Password",
-							onClick: () => setChangePasswordOpen(user as UserDT),
-							disabled: user?.is_system,
-						},
+						label: "Change Password",
+						onClick: () => setChangePasswordOpen(user as UserDT),
+						disabled: user?.is_system,
+					},
 				content: (
 					<>
 						{user &&
 							["is_active"].map((field) => (
-								<Typography key={field} variant="body1">
+								<Typography.Text key={field} >
 									<strong>{capitalize(field.replace(/_/g, " "))}:</strong>{" "}
 									{capitalize(String(user[field as keyof UserDT] ?? "N/A"))}
-								</Typography>
+								</Typography.Text>
 							))}
 					</>
 				),
