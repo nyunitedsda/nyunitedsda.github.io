@@ -27,9 +27,3 @@ export default context;
 export const Consumer = context.Consumer;
 export const Provider = context.Provider;
 
-// i This import resolves to src\contexts\AuthenticationContext\context.ts
-//       ... which imports src\contexts\AuthenticationContext\index.ts
-//       ... which imports src\contexts\AuthenticationContext\AuthenticationContext.tsx
-//       ... which imports src\hooks\auth\index.ts
-//       ... which imports src\hooks\auth\useAuthentication.ts
-//       ... which is the file we're importing from.
