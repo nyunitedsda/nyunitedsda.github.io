@@ -15,11 +15,12 @@ function DynamicForm<T extends object>(fProps: DynamicFormProps<T>) {
     >
       {fields.map(({ name, label, type, rules, options, props }) => {
         const { component: Component, valuePropName, defaultProps } = fieldMap[type];
+        
         return (
           <Form.Item
             key={name}
-            name={name}
             label={label}
+            name={name}
             rules={rules}
             valuePropName={valuePropName}
           >
@@ -31,7 +32,12 @@ function DynamicForm<T extends object>(fProps: DynamicFormProps<T>) {
           </Form.Item>
         );
       })}
-      <Button type="primary" htmlType="submit" size='medium'>
+      <Button
+        htmlType="submit"
+        size='medium'
+        style={{ width: "100%" }}
+        type="primary"
+      >
         {submitText}
       </Button>
     </Form>

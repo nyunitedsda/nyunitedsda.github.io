@@ -6,6 +6,9 @@ import { routePaths, useAuthentication } from '@/hooks';
 import { DynamicForm } from '../core';
 import { loginFormFields } from './login.config';
 
+const SIGN_IN = "Sign In";
+const LOGIN_ERROR = "Login Failed";
+
 const LoginForm: FC = () => {
   const { login } = useAuthentication();
   const navigate = useNavigate();
@@ -22,7 +25,7 @@ const LoginForm: FC = () => {
       }).catch((e) => {
         console.error(`login Error: ${e}`);
         messageApi.error(
-          e.message || "Login Failed",
+          e.message || LOGIN_ERROR,
           4,
         )
       })
@@ -31,7 +34,11 @@ const LoginForm: FC = () => {
   return (
     <>
       {contextHolder}
-      <DynamicForm fields={loginFormFields} onSubmit={handleSubmit} submitText={"Sign In"} />
+      <DynamicForm
+        fields={loginFormFields}
+        onSubmit={handleSubmit}
+        submitText={SIGN_IN}
+      />
     </>
   );
 };

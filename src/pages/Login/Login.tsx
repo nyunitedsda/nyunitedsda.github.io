@@ -11,6 +11,8 @@ const containerSx: CSSProperties = {
 	display: "flex",
 	flexDirection: "column",
 	gap: 16,
+	width: '100%',
+	maxWidth: '550px',
 };
 
 const headerSx: CSSProperties = {
@@ -49,7 +51,6 @@ const Login: FC = () => {
 
 			<Card style={containerSx}>
 				<AntLoginForm />
-				{/* <OldLoginForm /> */}
 			</Card>
 		</Flex>
 	);

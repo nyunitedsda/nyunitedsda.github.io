@@ -4,7 +4,6 @@ export * from "./ContactEditor";
 export * from "./commonInputs";
 export * from "./commonSchemas";
 export * from "./DonationEditor";
-export * from "./LoginForm";
 export * from "./NotificationEditor";
 export * from "./PasswordEditor";
 export * from "./ServiceEditor";
