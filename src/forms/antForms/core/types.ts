@@ -1,3 +1,4 @@
+import type { ButtonProps, PopconfirmProps } from "antd";
 import type { Rule } from "antd/es/form";
 
 export type FieldType =
@@ -11,7 +12,7 @@ export type FieldType =
   | 'datetime'
   | 'password';
 
-export  type FieldOptions = Partial<Omit<FieldConfig, 'name' | 'label' | 'type'>>;
+export type FieldOptions = Partial<Omit<FieldConfig, 'name' | 'label' | 'type'>>;
 
 export interface FieldConfig {
   name: string;
@@ -35,4 +36,15 @@ export interface DynamicFormProps<T> {
   initialValues?: Partial<T>;
   onSubmit: (values: T) => Promise<void> | void;
   submitText?: string;
+}
+
+export interface ButtonAction extends ButtonProps {
+  confirm?: PopconfirmProps;
+}
+
+export interface CoreFormProps {
+  actions: ButtonAction[];
+  fields: FieldConfig[];  
+  initialValues?: Record<string, unknown>;
+  title?: string;
 }
