@@ -105,13 +105,19 @@ body {
 }
 
 .slick-dots li.slick-active::after {
-	background-color: #2192e1 !important ;
+	background-color: #2192e1 !important;
 }
 
 .ant-carousel .slick-arrow {
- color: #2192e1 !important
+	color: #2192e1 !important
 }
 
 .livestream-player-wrap .sermon-countdown {
 	background: red !important;
+}
+
+.ant-picker-dropdown,
+.ant-picker-panel-container {
+	z-index: 10000 !important;
+	background-color: red;
 }

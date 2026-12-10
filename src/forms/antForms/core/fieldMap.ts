@@ -15,7 +15,7 @@ interface FieldMapEntry {
   defaultProps?: Record<string, unknown>;
 }
 
-const fullWidth = { width: '100%' };
+const fullWidth = { width: '100%', zIndex: '10000 !important' };
 
 export const fieldMap: Record<FieldType, FieldMapEntry> = {
   input: { component: Input },
@@ -34,6 +34,10 @@ export const fieldMap: Record<FieldType, FieldMapEntry> = {
   },
   datetime: {
     component: DatePicker,
-    defaultProps: { style: fullWidth, showTime: true, format: 'YYYY-MM-DD HH:mm' },
+    defaultProps: { 
+      style: {...fullWidth, zIndex: 10000}, 
+      showTime: true, 
+      format: 'YYYY-MM-DD HH:mm' 
+    },
   },
 };
