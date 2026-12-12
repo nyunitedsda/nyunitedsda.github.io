@@ -3,7 +3,7 @@ import type { FormikHelpers } from "formik";
 import { useSnackbar } from "notistack";
 import { type CSSProperties, useCallback, useMemo } from "react";
 import { createEntity, updateEntity } from "@/api";
-import { type EntityEditorProps, FormContainer } from "@/forms";
+import { CoreForm, type EntityEditorProps, FormContainer } from "@/forms";
 
 const titleSx: CSSProperties = {
 	position: "sticky",
@@ -15,6 +15,7 @@ const titleSx: CSSProperties = {
 const EntityEditor = <T extends { id?: number }>({
 	entity,
 	id,
+	fields,
 	validationSchema,
 	defaultValues,
 	children,
@@ -94,6 +95,13 @@ const EntityEditor = <T extends { id?: number }>({
 			>
 				{children}
 			</FormContainer>
+
+			<CoreForm 
+			actions={[]} 
+			fields={fields ?? []}
+
+
+			/>
 		</>
 	);
 };

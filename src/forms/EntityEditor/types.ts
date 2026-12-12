@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
 import type { DatabaseEntity } from "@/api";
+import type { CoreFormProps } from "../antForms";
 
 interface EntityEditorProps<T extends { id?: number }> {
 	/**
 	 * The database data type
 	 */
 	entity: DatabaseEntity;
+
+	/**
+	 * Form input configuration
+	 */
+	fields?: CoreFormProps["fields"];
 
 	/**
 	 * ID of data to update (if updating existing data)

@@ -6,6 +6,7 @@ import { initialContactInfo } from "@test/mock_data";
 import { type FC, useMemo } from "react";
 import type { ContactInfoDT } from "@/api";
 import { CONTACT_EDITOR_CONSTANTS } from "@/constants";
+import { contactFormFields } from "@/forms/antForms/contact";
 
 const ContactEditor: FC<EditorProps<ContactInfoDT>> = ({
 	open,
@@ -48,6 +49,7 @@ const ContactEditor: FC<EditorProps<ContactInfoDT>> = ({
 			<EntityEditor
 				defaultValues={initialValues}
 				entity={ENTITY_NAME}
+				fields={contactFormFields}
 				id={data?.id}
 				submitButtonText={BUTTON_TEXT}
 				title={title}

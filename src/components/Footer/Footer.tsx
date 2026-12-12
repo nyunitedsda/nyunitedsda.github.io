@@ -12,10 +12,10 @@ import {
 } from "@components/Footer";
 import footer from "@constants/footer";
 import { useMenuItems } from "@hooks/routes";
-import ListItem from "@mui/material/ListItem";
-import { Col, Divider, Layout, Row, Typography, theme } from "antd";
+import { Col, Divider, Layout, Listy, Row, Typography, theme } from "antd";
 import dayjs from "dayjs";
-import type { FC, ReactNode } from "react";
+import { type FC, type ReactNode, useMemo } from "react";
+import { Link } from "react-router";
 
 const iconMap: Record<string, ReactNode> = {
 	YouTube: <YoutubeOutlined style={{ fontSize: "1.125rem", color: "red" }} />,
@@ -34,6 +34,16 @@ const Footer: FC = () => {
 	const { activeMenu } = useMenuItems();
 	const { token } = theme.useToken();
 
+	const menuList = useMemo(
+		() =>
+			activeMenu.flatMap((curr) =>
+				curr.children
+					? curr.children.map(({ name, path }) => ({ name, path }))
+					: [{ name: curr.name, path: curr.path }]
+			),
+		[activeMenu]
+	);
+
 	return (
 		<Layout.Footer>
 			<Row
@@ -47,19 +57,28 @@ const Footer: FC = () => {
 				{/* Menu */}
 				<Col {...columnSize}>
 					<FooterSegment title={footer.QUICK_LINKS}>
-						{activeMenu.map((i) => (
-							<ListItem
-								component={"a"}
-								href={i.path}
-								key={i.name}
-								disablePadding
-								style={{
-									color: token.colorPrimaryText,
-								}}
-							>
-								{i.name}
-							</ListItem>
-						))}
+						<Listy
+							items={menuList}
+							rowKey={"name"}
+							itemRender={
+								(({ name, path }) => (
+									<Link
+										style={{ color: token.colorPrimaryText }}
+										to={path}
+									>
+										{name}
+									</Link>
+								))
+							}
+
+							styles={{
+								item: {
+									padding: 0,
+									borderBottom: "none",
+								}
+							}}
+						/>
+
 					</FooterSegment>
 				</Col>
 
